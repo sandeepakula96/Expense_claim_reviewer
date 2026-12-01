@@ -1,0 +1,5 @@
+claude-agent-sdk>=0.2.189   # bundles Claude Code 2.1.332; claude-opus-5-5 needs >= 2.1.280
+mcp>=1.23,<2
+python-dotenv>=1.0.0
+pytest>=8.0
+streamlit>=1.57             # web front end: streamlit run streamlit_app.py

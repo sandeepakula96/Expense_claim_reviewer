@@ -1,0 +1,13 @@
+{
+  "claim_id": "CLM-3001",
+  "decision": "approve",
+  "approved_amount_usd": 198.0,
+  "policy_refs": [
+    "EX-201",
+    "EX-205"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Daniel,\n\nThank you for your claim CLM-3001 for the client lunch at Bistro 44 on 26 February. It meets the business meal policy: the attendees and business purpose are named, the receipt is attached, and the $198.00 total is within the limit of $75 per person for three people.\n\nWe have recommended the full $198.00 for reimbursement. A finance reviewer will make the final decision.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": ""
+}

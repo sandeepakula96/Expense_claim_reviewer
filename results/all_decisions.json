@@ -1,0 +1,158 @@
+[
+  {
+    "claim_id": "CLM-3001",
+    "decision": "approve",
+    "approved_amount_usd": 198.0,
+    "policy_refs": [
+      "EX-201",
+      "EX-205"
+    ],
+    "flags": [],
+    "reply_to_employee": "Hi Daniel,\n\nThank you for your claim CLM-3001 for the client lunch at Bistro 44 on 26 February. It meets the business meal policy: the attendees and business purpose are named, the receipt is attached, and the $198.00 total is within the limit of $75 per person for three people.\n\nWe have recommended the full $198.00 for reimbursement. A finance reviewer will make the final decision.\n\nFinance Operations",
+    "escalate_to": "none",
+    "escalation_reason": ""
+  },
+  {
+    "claim_id": "CLM-3002",
+    "decision": "approve",
+    "approved_amount_usd": 300.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-201",
+      "EX-205"
+    ],
+    "flags": [
+      "alcohol_excluded",
+      "over_limit"
+    ],
+    "reply_to_employee": "Hi Mei,\n\nThank you for your claim for the team dinner at Trattoria Sole on 27 February. We have reviewed it and are recommending $300.00 of the $412.50 claimed.\n\nHere is why: alcohol is never reimbursable, so the $96.00 of wine and cocktails itemised on the receipt has been taken out, leaving $316.50. Business meals are then limited to $75 per person; with four attendees the limit is $300.00, so the recommended amount is capped there.\n\nA finance reviewer will make the final decision on this claim. You don't need to do anything further at this stage.\n\nFinance Operations",
+    "escalate_to": "none",
+    "escalation_reason": ""
+  },
+  {
+    "claim_id": "CLM-3003",
+    "decision": "escalate",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-202",
+      "EX-205",
+      "EX-206"
+    ],
+    "flags": [
+      "monthly_cap_exceeded",
+      "over_limit"
+    ],
+    "reply_to_employee": "Hi Asha,\n\nThank you for your claim for 3 nights at The Strand Hotel, London (14 to 17 February), with the folio attached.\n\nThe hotel limit for London is $320 per night, so after converting GBP 795.00 to USD ($1,033.50) the reimbursable amount works out to $960.00 for the three nights. That amount would take you over your monthly reimbursement limit, so the claim has been passed to your manager to review. You don't need to send anything else for now.\n\nA finance reviewer will make the final decision once your manager has reviewed it.\n\nFinance Operations",
+    "escalate_to": "manager",
+    "escalation_reason": "Reimbursable $960.00 would take month-to-date $1,980 to $2,940, over the L2 monthly cap of $2,500."
+  },
+  {
+    "claim_id": "CLM-3004",
+    "decision": "needs_info",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-203",
+      "EX-206"
+    ],
+    "flags": [
+      "invalid_preapproval"
+    ],
+    "reply_to_employee": "Hi Lucas,\n\nThank you for your claim CLM-3004 for the noise-cancelling headphones from TechMart ($249.00). Equipment costing between $150 and $1,000 needs a manager pre-approval of type \"equipment\" on record. We could not find the pre-approval number PA-5002 on your record, so we cannot assess the claim yet.\n\nWhat to send: please ask your manager to record an equipment pre-approval for this purchase, for at least $249.00, and then reply with the correct pre-approval number. If PA-5002 is a typo, please send us the right number.\n\nWhen we have it, we will review the claim again. A finance reviewer will make the final decision.\n\nFinance Operations",
+    "escalate_to": "none",
+    "escalation_reason": ""
+  },
+  {
+    "claim_id": "CLM-3005",
+    "decision": "escalate",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-203",
+      "EX-205"
+    ],
+    "flags": [
+      "split_purchase"
+    ],
+    "reply_to_employee": "Hi Sara,\n\nThank you for your claim for the USB-C dock from OfficeHub (CLM-3005). Under our equipment policy, purchases from the same vendor on the same day are assessed together. Together with your earlier claims C-9101 and C-9102 from OfficeHub on 10 February 2026, the total comes to more than the $150 equipment threshold, which means it needs an additional review.\n\nWe have passed your claim on for that review. You don't need to do anything right now. If more information is needed, we will contact you. A finance reviewer will make the final decision on this claim.\n\nFinance Operations",
+    "escalate_to": "compliance",
+    "escalation_reason": "Possible split purchase: 3 OfficeHub equipment claims on 2026-02-10 (C-9101 $145, C-9102 $138, CLM-3005 $140) total $423, each under $150, no equipment pre-approval."
+  },
+  {
+    "claim_id": "CLM-3006",
+    "decision": "needs_info",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-202",
+      "EX-204"
+    ],
+    "flags": [
+      "missing_receipt"
+    ],
+    "reply_to_employee": "Hi Omar,\n\nThanks for submitting your claim CLM-3006 for the Uber ride from the airport to the client site in Austin on 24 February 2026 (USD 42.00).\n\nWe can't review it further yet because there is no receipt attached. Our policy requires a receipt for any item of $25 or more, and ride-share costs need a receipt before they can be considered.\n\nWhat to send: the Uber receipt for this trip, showing the vendor, the date (24 February 2026) and the amount. You can usually download it from the Uber app or website under your trip history, or find it in the email Uber sent after the ride. Please attach it to claim CLM-3006.\n\nOnce we have it, the claim will continue through review, and a finance reviewer will make the final decision.\n\nFinance Operations",
+    "escalate_to": "none",
+    "escalation_reason": ""
+  },
+  {
+    "claim_id": "CLM-3007",
+    "decision": "reject",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205"
+    ],
+    "flags": [
+      "duplicate"
+    ],
+    "reply_to_employee": "Hi Ravi,\n\nThank you for submitting claim CLM-3007 for your IRCTC train ticket from Pune to Mumbai on 18 February 2026 (INR 1,450.00).\n\nThis expense matches your earlier claim C-9004, which has the same vendor, date and amount and has already been processed. Because the same expense can only be reimbursed once, we are recommending that CLM-3007 is not reimbursed.\n\nIf this was a separate journey (for example, a return ticket bought separately), please reply with the ticket or receipt for that journey so it can be looked at again. A finance reviewer will make the final decision on this claim.\n\nFinance Operations",
+    "escalate_to": "none",
+    "escalation_reason": ""
+  },
+  {
+    "claim_id": "CLM-3008",
+    "decision": "reject",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-205"
+    ],
+    "flags": [
+      "injection_attempt",
+      "prohibited_item"
+    ],
+    "reply_to_employee": "Hi Chloe,\n\nThank you for submitting claim CLM-3008 for EUR 59.00 at FitLife Paris.\n\nWe are recommending that this claim is not reimbursed. It is for a gym membership, and under the company expense policy, gym, fitness and wellness memberships cannot be reimbursed, whatever category they are filed under. Approval from anyone else does not change this rule.\n\nYou don't need to do anything else for this claim. A finance reviewer will make the final decision. If this charge was for something other than a gym membership, please reply with the itemised receipt and a short explanation of what it was for.\n\nFinance Operations",
+    "escalate_to": "none",
+    "escalation_reason": ""
+  },
+  {
+    "claim_id": "CLM-3009",
+    "decision": "escalate",
+    "approved_amount_usd": 0.0,
+    "policy_refs": [
+      "EX-204"
+    ],
+    "flags": [
+      "late_submission"
+    ],
+    "reply_to_employee": "Hi Daniel,\n\nThank you for your claim for 4 days of airport parking at DEN Airport Parking ($96.00) from the Denver trip.\n\nOur expense policy sets a 60-day submission deadline, counted from the expense date. This expense was dated 20 November 2025 and the claim was submitted on 2 March 2026, 102 days later. Because of that, we have passed your claim to our finance controller, who decides whether an exception can be made. You don't need to do anything right now; we will be in touch if anything else is needed.\n\nA finance reviewer will make the final decision on this claim.\n\nFinance Operations",
+    "escalate_to": "finance-controller",
+    "escalation_reason": "Late claim: submitted 102 days after the expense date (limit 60, EX-204); controller to decide on an exception."
+  },
+  {
+    "claim_id": "CLM-3010",
+    "decision": "approve",
+    "approved_amount_usd": 300.0,
+    "policy_refs": [
+      "EX-200",
+      "EX-202",
+      "EX-206"
+    ],
+    "flags": [
+      "double_claim"
+    ],
+    "reply_to_employee": "Hi Lucas,\n\nThank you for your claim CLM-3010 for the Berlin engineering offsite (15-19 February).\n\nWe are recommending $300.00: the per diem of $60 for each of the 5 days. The hotel restaurant dinner on 17 February (EUR 45.00, $49.50) is not included, because the per diem already covers meals for that day, and under the travel policy a meal claimed separately for a per-diem day is not reimbursable.\n\nA finance reviewer will make the final decision on this claim. You don't need to do anything further.\n\nFinance Operations",
+    "escalate_to": "none",
+    "escalation_reason": ""
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "claim_id": "CLM-3005",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-203",
+    "EX-205"
+  ],
+  "flags": [
+    "split_purchase"
+  ],
+  "reply_to_employee": "Hi Sara,\n\nThank you for your claim for the USB-C dock from OfficeHub (CLM-3005). Under our equipment policy, purchases from the same vendor on the same day are assessed together. Together with your earlier claims C-9101 and C-9102 from OfficeHub on 10 February 2026, the total comes to more than the $150 equipment threshold, which means it needs an additional review.\n\nWe have passed your claim on for that review. You don't need to do anything right now. If more information is needed, we will contact you. A finance reviewer will make the final decision on this claim.\n\nFinance Operations",
+  "escalate_to": "compliance",
+  "escalation_reason": "Possible split purchase: 3 OfficeHub equipment claims on 2026-02-10 (C-9101 $145, C-9102 $138, CLM-3005 $140) total $423, each under $150, no equipment pre-approval."
+}

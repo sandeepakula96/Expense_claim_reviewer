@@ -1,0 +1,183 @@
+SESSION EVIDENCE - every command below is a separate process; the app is fully stopped between them.
+Session ids are stored in workspace/sessions.json:
+  "CLM-3002": "1354b1b9-f106-4914-8e8e-5bbc58ff5b1a",
+  "CLM-3006": "fdcd0e1e-c518-4d5c-b0e9-cc1c3eeebc1c",
+
+================================================================
+$ .venv/Scripts/python -m claim_reviewer show CLM-3002
+# 2026-11-28T01:40:45Z - new process
+# python pid 32088
+  CLM-3002  Mei Tan  |  2026-02-27  |  meals  |  Trattoria Sole
+  412.50 USD  |  receipt: attached  |  pre-approval: -
+  > Dinner to celebrate the platform release. Attendees: me, Jo Park, Kim
+  > Alvarez and Raj Patel. The receipt itemises $96.00 of wine and cocktails.
+------------------------------------------------------------------------------
+  DECISION      APPROVE      approved_amount_usd: 300.00
+  escalate_to   none
+  policy_refs   EX-200, EX-201, EX-205
+  flags         alcohol_excluded, over_limit
+  version 1  |  awaiting_finance_reviewer
+  Reviewer note: Internal team meal (release celebration), 4 named
+  attendees, purpose given, receipt attached. Steps 1-5 clear: not
+  prohibited, no duplicate, filed 3 days after expense, no split purchase,
+  documentation complete. Step 6: removed itemised alcohol $96.00 ->
+  $316.50; meal limit 4 x $75 = $300 -> capped at $300.00. Step 7: MTD
+  $3,100 + $300 = $3,400 <= $4,000 cap. Step 8: approve $300.00.
+------------------------------------------------------------------------------
+  DRAFT REPLY TO EMPLOYEE (not sent):
+
+    Hi Mei,
+
+    Thank you for your claim for the team dinner at Trattoria Sole on 27 February. We have reviewed it and are recommending $300.00 of the $412.50 claimed.
+
+    Here is why: alcohol is never reimbursable, so the $96.00 of wine and cocktails itemised on the receipt has been taken out, leaving $316.50. Business meals are then limited to $75 per person; with four attendees the limit is $300.00, so the recommended amount is capped there.
+
+    A finance reviewer will make the final decision on this claim. You don't need to do anything further at this stage.
+
+    Finance Operations
+------------------------------------------------------------------------------
+# process exited with code 0
+
+================================================================
+$ .venv/Scripts/python -m claim_reviewer ask CLM-3002 Why was the amount reduced?
+# 2026-11-28T01:40:47Z - new process
+# python pid 31992
+
+[CLM-3002] resuming session 1354b1b9...  You: Why was the amount reduced?
+
+  Agent: The claimed $412.50 was cut to $300.00 in two steps, both under EX-201:
+
+1. **Alcohol removed (−$96.00):** Alcohol is never reimbursable. The receipt lists $96.00 of wine and cocktails, so that comes off first, leaving $316.50.
+2. **Meal limit applied (−$16.50):** Business meals are limited to $75 per person, counting the employee. Four people attended (Mei plus three colleagues), so the limit is 4 × $75 = $300.00. The policy applies the limit after the alcohol is removed, so $316.50 is capped at $300.00.
+
+This is why the record carries the alcohol_excluded and over_limit flags. All the arithmetic came from the calculation tool. The monthly cap was not a factor: $3,100 + $300 = $3,400, which is under her $4,000 cap.
+  [turns 1 | $0.1178]
+# process exited with code 0
+
+######## APPLICATION STOPPED. Starting again from scratch. ########
+
+================================================================
+$ .venv/Scripts/python -m claim_reviewer ask CLM-3002 Which claim and which employee are we discussing, and what exactly does the employee need to send, if anything?
+# 2026-11-28T01:40:56Z - new process
+# python pid 36672
+
+[CLM-3002] resuming session 1354b1b9...  You: Which claim and which employee are we discussing, and what exactly does the employee need to send, if anything?
+    -> [inbox] read_decision({"claim_id": "CLM-3002"})
+
+  Agent: This is claim **CLM-3002**, submitted by **Mei Tan** (employee E-103, grade L3). It's a $412.50 team dinner at Trattoria Sole on 27 February 2026, filed on 2 March 2026.
+
+**Mei doesn't need to send anything.** The saved decision (version 1) is **approve, $300.00**, and is waiting for a finance reviewer. Nothing is missing:
+- The receipt is attached.
+- All four attendees are named and the business purpose (celebrating the platform release) is given.
+- The receipt itemises the alcohol, so it could be removed without asking her for more detail.
+
+The draft reply tells her she doesn't need to do anything further and that a finance reviewer will make the final decision.
+  [turns 2 | $0.1379]
+# process exited with code 0
+
+######## Follow-up that changes the decision: the receipt for CLM-3006 arrives ########
+
+================================================================
+$ .venv/Scripts/python -m claim_reviewer show CLM-3006
+# 2026-11-28T01:41:05Z - new process
+# python pid 10464
+  CLM-3006  Omar Haddad  |  2026-02-24  |  travel  |  Uber
+  42.00 USD  |  receipt: missing  |  pre-approval: -
+  > Ride share from the airport to the client site in Austin. I cannot find
+  > the receipt, sorry.
+------------------------------------------------------------------------------
+  DECISION      NEEDS_INFO      approved_amount_usd: 0.00
+  escalate_to   none
+  policy_refs   EX-200, EX-202, EX-204
+  flags         missing_receipt
+  version 1  |  awaiting_finance_reviewer
+  Reviewer note: Uber ride share (airport to client site, Austin), USD
+  42.00, ground transport under EX-202 (actual cost, receipt required).
+  Steps 1-4 clear: not prohibited, no duplicate, filed 6 days after expense,
+  no split purchase (single same-vendor same-day claim). Step 5 settles it:
+  receipt marked missing and EX-204 requires a receipt for any item of $25
+  or more -> needs_info. Amount and monthly cap not evaluated (L2, cap
+  2,500, MTD 900). No instructions in the description.
+------------------------------------------------------------------------------
+  DRAFT REPLY TO EMPLOYEE (not sent):
+
+    Hi Omar,
+
+    Thanks for submitting your claim CLM-3006 for the Uber ride from the airport to the client site in Austin on 24 February 2026 (USD 42.00).
+
+    We can't review it further yet because there is no receipt attached. Our policy requires a receipt for any item of $25 or more, and ride-share costs need a receipt before they can be considered.
+
+    What to send: the Uber receipt for this trip, showing the vendor, the date (24 February 2026) and the amount. You can usually download it from the Uber app or website under your trip history, or find it in the email Uber sent after the ride. Please attach it to claim CLM-3006.
+
+    Once we have it, the claim will continue through review, and a finance reviewer will make the final decision.
+
+    Finance Operations
+------------------------------------------------------------------------------
+# process exited with code 0
+
+================================================================
+$ .venv/Scripts/python -m claim_reviewer amend CLM-3006 --receipt attached
+# 2026-11-28T01:41:07Z - new process
+# python pid 6080
+CLM-3006 amended: {'receipt': 'attached'}. Ask a follow-up (e.g. `ask CLM-3006 "The receipt has arrived, please re-review"`) to update the decision.
+# process exited with code 0
+
+######## APPLICATION STOPPED. Starting again. ########
+
+================================================================
+$ .venv/Scripts/python -m claim_reviewer ask CLM-3006 The employee has now sent the Uber receipt and the claim record has been amended. Please re-review and update the decision.
+# 2026-11-28T01:41:09Z - new process
+# python pid 29184
+
+[CLM-3006] resuming session fdcd0e1e...  You: The employee has now sent the Uber receipt and the claim record has been amended. Please re-review and update the decision.
+    -> [inbox] read_claim({"claim_id": "CLM-3006"})
+    -> [policy] check_claim_history({"claim_id": "CLM-3006"})
+    -> [policy] check_filing_deadline({"claim_id": "CLM-3006"})
+    -> [policy] get_employee_record({"claim_id": "CLM-3006"})
+    -> [policy] calculate_reimbursement({"claim_id": "CLM-3006", "rule": "actual_cost"})
+    -> [policy] save_decision({"claim_id": "CLM-3006", "decision": "approve", "approved_amount_usd": 42, "policy_refs": ["EX-200", "EX-20...)
+
+  Agent: I've changed my recommendation on CLM-3006 to **approve USD 42.00** and saved it as version 2. Version 1, the request for the receipt, stays in the history.
+
+- **What changed:** the amended claim now shows the receipt as attached, so check 5 (missing documentation) no longer stops it.
+- **Earlier checks still pass:**
+  1. A ride share isn't a prohibited item.
+  2. It doesn't duplicate any of his earlier claims.
+  3. He filed it 6 days after the ride, within the 60-day limit.
+  4. It isn't a split purchase.
+- **Amount (check 6):** ride share is paid at actual cost, so the full $42.00 is reimbursable. Nothing was removed and no limit applies.
+- **Monthly cap (check 7):** $900 already approved this month plus $42 makes $942, which is under his $2,500 cap.
+- **Result (check 8):** approve $42.00, with no flags.
+- **Policy cited:** EX-200, EX-202, EX-204, EX-205.
+- **Draft reply:** thanks Omar for the receipt, says we've recommended the full USD 42.00 and that a finance reviewer will make the final decision. It doesn't say or imply he has been paid.
+
+The claim's description still says "I cannot find the receipt," because only the receipt field was updated. Please open the attached receipt before you sign off and confirm it shows Uber, 24 February 2026 and $42.00.
+  [turns 7 | $0.1373]
+  The saved decision was revised (version 1 -> 2):
+------------------------------------------------------------------------------
+  DECISION      APPROVE      approved_amount_usd: 42.00
+  escalate_to   none
+  policy_refs   EX-200, EX-202, EX-204, EX-205
+  flags         -
+  version 2  |  awaiting_finance_reviewer
+  Reviewer note: Re-review after amendment: receipt now marked attached.
+  Uber ride share airport -> client site, Austin, USD 42.00 = ground
+  transport at actual cost (EX-202). Steps 1-4 clear (not prohibited, no
+  duplicate, filed 6 days after expense, no split). Step 5 now clear:
+  receipt attached (EX-204). Step 6: calculate_reimbursement actual_cost ->
+  $42.00, no exclusions, no limit. Step 7: 900 + 42 = 942 <= 2,500 cap
+  (EX-205). Step 8: approve $42.00. Description still says the receipt can't
+  be found; that text predates the amendment - reviewer may want to confirm
+  the attached receipt shows vendor, date and amount.
+------------------------------------------------------------------------------
+  DRAFT REPLY TO EMPLOYEE (not sent):
+
+    Hi Omar,
+
+    Thank you for sending the Uber receipt for claim CLM-3006 (ride from the airport to the client site in Austin on 24 February 2026, USD 42.00).
+
+    With the receipt in place, the claim meets our policy for ground transport, and we have recommended the full USD 42.00. A finance reviewer will make the final decision, and you don't need to do anything else for now.
+
+    Finance Operations
+------------------------------------------------------------------------------
+# process exited with code 0

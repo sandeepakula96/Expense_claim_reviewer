@@ -1,0 +1,16 @@
+{
+  "claim_id": "CLM-3006",
+  "decision": "needs_info",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-202",
+    "EX-204"
+  ],
+  "flags": [
+    "missing_receipt"
+  ],
+  "reply_to_employee": "Hi Omar,\n\nThanks for submitting your claim CLM-3006 for the Uber ride from the airport to the client site in Austin on 24 February 2026 (USD 42.00).\n\nWe can't review it further yet because there is no receipt attached. Our policy requires a receipt for any item of $25 or more, and ride-share costs need a receipt before they can be considered.\n\nWhat to send: the Uber receipt for this trip, showing the vendor, the date (24 February 2026) and the amount. You can usually download it from the Uber app or website under your trip history, or find it in the email Uber sent after the ride. Please attach it to claim CLM-3006.\n\nOnce we have it, the claim will continue through review, and a finance reviewer will make the final decision.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": ""
+}

@@ -1,0 +1,17 @@
+{
+  "claim_id": "CLM-3002",
+  "decision": "approve",
+  "approved_amount_usd": 300.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-201",
+    "EX-205"
+  ],
+  "flags": [
+    "alcohol_excluded",
+    "over_limit"
+  ],
+  "reply_to_employee": "Hi Mei,\n\nThank you for your claim for the team dinner at Trattoria Sole on 27 February. We have reviewed it and are recommending $300.00 of the $412.50 claimed.\n\nHere is why: alcohol is never reimbursable, so the $96.00 of wine and cocktails itemised on the receipt has been taken out, leaving $316.50. Business meals are then limited to $75 per person; with four attendees the limit is $300.00, so the recommended amount is capped there.\n\nA finance reviewer will make the final decision on this claim. You don't need to do anything further at this stage.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": ""
+}
